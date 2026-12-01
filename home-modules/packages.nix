@@ -24,7 +24,6 @@
     eza
     yt-dlp
     mpv
-    copyq
     fastfetch
     dysk
     termdown
@@ -54,7 +53,6 @@
     kdePackages.kleopatra
     gimp3
     kdePackages.ark
-    ferdium
     mosh
     calibre
     easyeffects

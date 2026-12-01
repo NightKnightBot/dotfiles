@@ -25,6 +25,7 @@ vim.lsp.enable({
   'nil_ls',
   'jdtls',
   'vtsls',
+  'emmet_ls',
 })
 
 vim.diagnostic.config({ virtual_text = false })

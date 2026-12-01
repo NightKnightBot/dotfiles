@@ -15,8 +15,10 @@
       enable = true;
       theme = "Paper";
       settings = {
-        kb-row-up = "Up,Control+Shift+K";
-        kb-row-down = "Down,Control+Shift+J";
+        kb-row-up = "Up,Control+k";
+        kb-row-down = "Down,Control+j";
+        kb-remove-to-eol = ""; # frees Control+k
+        kb-accept-entry = "Return,KP_Enter,Control+m"; # drops Control+j
       };
     };
 

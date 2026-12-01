@@ -49,10 +49,6 @@
 
   networking = {
     hostName = "anand-mini";
-    extraHosts = ''
-      100.88.139.92 homelab
-      192.168.1.26  homelab
-    '';
 
     networkmanager.enable = true;
     firewall = {
@@ -93,8 +89,8 @@
 
   users.users.anand = {
     isNormalUser = true;
+    initialPassword = "pass";
     extraGroups = [
-      "ydotool"
       "wheel"
       "network"
       "input"
@@ -103,7 +99,6 @@
       "adbusers"
       "libvirtd"
       "kvm"
-      "ydotool"
     ];
   };
 
@@ -116,6 +111,7 @@
 
     systemPackages = with pkgs; [
       xrandr
+      arandr
       xss-lock
       brightnessctl
       nix-output-monitor
@@ -156,14 +152,6 @@
     "nix-command"
     "flakes"
   ];
-
-  # virtualisation = {
-  #   libvirtd.enable = true;
-  #   docker = {
-  #     enable = false;
-  #     enableOnBoot = true;
-  #   };
-  # };
 
   security.pam.services.swaylock = { };
 

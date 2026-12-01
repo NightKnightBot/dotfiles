@@ -7,11 +7,32 @@ exec --no-startup-id xset s 300 5
 
 exec --no-startup-id nm-applet
 exec --no-startup-id picom
-exec --no-startup-id copyq
 exec --no-startup-id "xwallpaper --zoom $HOME/dots/walls/win7/win7wallpaper.png"
 exec --no-startup-id dunst
 exec --no-startup-id upower-notify
 exec --no-startup-id polybar
-exec --no-startup-id sxhkd
+exec_always --no-startup-id sh -c 'sleep 3; pkill sxhkd; sxhkd & disown'
 
-include $HOME/.config/i3/keybinds
+set $mod Mod4
+floating_modifier $mod
+
+bindsym $mod+r mode "resize"
+
+mode "resize" {
+        bindsym h resize shrink width 10 px or 10 ppt
+        bindsym j resize grow height 10 px or 10 ppt
+        bindsym k resize shrink height 10 px or 10 ppt
+        bindsym l resize grow width 10 px or 10 ppt
+
+        # same bindings, but for the arrow keys
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        # back to normal: Enter or Escape or $mod+r
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+

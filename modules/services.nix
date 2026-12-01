@@ -3,6 +3,8 @@
   services = {
     blueman.enable = true;
 
+    gnome.gnome-keyring.enable = true;
+
     logind.settings.Login = {
       HandlePowerKey = "ignore";
       LidSwitchIgnoreInhibited = "no";
@@ -63,10 +65,6 @@
             ueberzugpp
           ];
         };
-        # xmonad = {
-        #   enable = true;
-        #   enableContribAndExtras = true;
-        # };
       };
       videoDrivers = [ "modesetting" ];
     };

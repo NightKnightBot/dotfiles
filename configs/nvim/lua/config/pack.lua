@@ -5,8 +5,16 @@ vim.pack.add {
     name = 'gitsigns'
   },
   {
-    src = 'https://github.com/folke/which-key.nvim',
-    name = 'which-key'
+    src = 'https://github.com/nvim-lualine/lualine.nvim',
+    name = 'lua-line'
+  },
+  {
+    src = 'https://github.com/famiu/bufdelete.nvim',
+    name = 'bufdelete'
+  },
+  {
+    src = 'https://github.com/3rd/image.nvim',
+    name = 'image'
   },
   {
     src = 'https://github.com/NeogitOrg/neogit',
@@ -16,7 +24,7 @@ vim.pack.add {
     src = 'https://github.com/nvim-treesitter/nvim-treesitter',
     name = 'treesitter'
   },
-  'https://github.com/saghen/blink.lib',
+  'https://github.com/saghen/blink.lib', -- For Blink CMP
   'https://github.com/saghen/blink.cmp',
   {
     src = 'https://github.com/neovim-treesitter/treesitter-parser-registry',
@@ -83,12 +91,11 @@ vim.pack.add {
     src = 'https://github.com/ej-shafran/compile-mode.nvim',
     name = 'compile-mode'
   },
-  "https://github.com/nvim-lua/plenary.nvim",
-  "https://github.com/MunifTanjim/nui.nvim",
-  "https://github.com/m00qek/baleia.nvim",
-  "https://github.com/esmuellert/codediff.nvim",
-  'https://github.com/nvim-tree/nvim-web-devicons',
-  'https://github.com/nvim-lualine/lualine.nvim'
+  "https://github.com/nvim-lua/plenary.nvim",       -- Used by many
+  "https://github.com/MunifTanjim/nui.nvim",        -- Used for UIs
+  "https://github.com/m00qek/baleia.nvim",          -- Used for truecolor
+  "https://github.com/esmuellert/codediff.nvim",    -- Used for neogit
+  'https://github.com/nvim-tree/nvim-web-devicons', -- Used for icons
 }
 
 require('mini.surround').setup()
@@ -102,6 +109,15 @@ require('gitsigns').setup()
 require('remote-nvim').setup()
 require 'treesitter-context'.setup { enable = true }
 require('lualine').setup()
+require("image").setup({
+  backend = "ueberzug",
+  processor = "magick_cli",
+  integrations = {
+    markdown = { enabled = true },
+    neorg = { enabled = false },
+  },
+  hijack_file_patterns = { "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp", "*.avif" },
+})
 local cmp = require('blink.cmp')
 cmp.setup({
   fuzzy = { implementation = 'lua' },

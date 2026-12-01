@@ -9,7 +9,7 @@
     gopls
     harper
     vtsls
-    haskell-language-server
+    emmet-ls
 
     # Compilers
     jdk25
