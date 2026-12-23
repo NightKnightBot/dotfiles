@@ -1,6 +1,8 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
+    qalculate-gtk
+    spotifast
     alacritty
     vscode
     handbrake

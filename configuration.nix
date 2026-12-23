@@ -130,6 +130,7 @@
       man-pages
       man-pages-posix
       upower-notify
+      sqlcmd
     ];
   };
 
@@ -147,6 +148,8 @@
       };
     };
   };
+
+  virtualisation.docker.enable = true;
 
   nix.settings.experimental-features = [
     "nix-command"

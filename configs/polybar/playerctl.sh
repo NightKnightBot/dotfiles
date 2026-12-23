@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
 
-CONFIG="$HOME/.config/polybar/config.ini"
-color=$(awk '
-  $0 ~ /^\[module\/playerctl\]/ { in_section=1 }
-  in_section && $0 ~ /^label-foreground/ {
-    gsub(/[ \t]+/, "", $0); split($0, a, "="); print a[2]; exit
-  }
-' "$CONFIG")
-
 color=${color:-#ffffff} # fallback
 
 icon_color="%{F#FF0000}"

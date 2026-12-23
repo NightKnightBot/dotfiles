@@ -23,8 +23,8 @@
     copyq = {
       enable = true;
       settings = {
-        disable_tray = true;
-        hide_main_window = true;
+        disable_tray = false;
+        hide_main_window = false;
         hide_tabs = true;
         hide_toolbar = true;
         autostart = false;
@@ -59,9 +59,9 @@
         "super + shift + {h,j,k,l,Left,Down,Up,Right}" =
           "i3-msg move {left,down,up,right,left,down,up,right}";
         "super + {s, w, e}" = "i3-msg layout {stacking, tabbed, toggle split}";
-        "super + {1, 2, 3, 4, 5, 6, 7, 8, 9, 0}" = "i3-msg workspace number {1,2,3,4,5,6,7,8,9.0}";
+        "super + {1, 2, 3, 4, 5, 6, 7, 8, 9, 0}" = "i3-msg workspace number {1,2,3,4,5,6,7,8,9,10}";
         "super + shift + {1, 2, 3, 4, 5, 6, 7, 8, 9, 0}" =
-          "i3-msg move container to workspace number {1,2,3,4,5,6,7,8,9.0}";
+          "i3-msg move container to workspace number {1,2,3,4,5,6,7,8,9,10}";
         "super + shift + BackSpace" = "i3-msg floating toggle";
         "super + BackSpace" = "i3-msg focus mode_toggle";
         "super + shift + {c,r,q}" = "i3-msg {reload, restart, exit}";

@@ -4,8 +4,8 @@
   "spacing": 0,
 
   "modules-left": ["ext/workspaces", "dwl/window#layout", "dwl/window"],
-  "modules-center": ["clock"],
-  "modules-right": ["mpris", "battery", "cpu", "memory", "pulseaudio", "tray"],
+  "modules-center": ["clock", "mpris"],
+  "modules-right": [ "cpu", "memory", "battery", "tray"],
 
   "ext/workspaces": {
     "disable-scroll": false,
@@ -29,7 +29,7 @@
   },
 
   "cpu": {
-    "format": "C: {usage}%"
+    "format": "CPU: {usage}%"
   },
 
   "disk": {
@@ -54,7 +54,7 @@
   },
 
   "memory": {
-    "format": "M: {used:0.1f}G/{total:0.1f}G",
+    "format": "MEM: {used:0.1f}G/{total:0.1f}G",
     "tooltip": false,
     "interval": 5,
     "tooltip-format": "{used:0.2f}G/{total:0.2f}G"
